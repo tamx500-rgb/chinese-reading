@@ -92,20 +92,30 @@
       gap: 12px;
     }
 
-    .progress-bar-bg {
+    .progress-bar {
+      appearance: none;
+      border: 0 solid;
+      overflow: clip;
       flex-grow: 1;
       height: 14px;
       background: #e2e8f0;
       border-radius: 7px;
-      overflow: hidden;
     }
 
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
+    .progress-bar::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    .progress-bar::-webkit-progress-value {
       background: linear-gradient(90deg, #34d399, #10b981);
       border-radius: 7px;
-      transition: width 0.4s ease;
+      transition: inline-size 0.4s ease;
+    }
+
+    .progress-bar::-moz-progress-bar {
+      background: linear-gradient(90deg, #34d399, #10b981);
+      border-radius: 7px;
+      transition: inline-size 0.4s ease;
     }
 
     .progress-text {
@@ -189,11 +199,13 @@
 
     .btn {
       padding: 10px 20px;
+      min-height: 44px;
       border-radius: 10px;
       font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
       border: none;
+      touch-action: manipulation;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
@@ -271,39 +283,37 @@
 
     <div class="progress-wrapper">
       <span style="font-size: 0.95rem; font-weight: bold; color: #475569;">完成進度：</span>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
-      </div>
+      <progress class="progress-bar" id="progressBar" value="0" max="9" aria-label="作答進度"></progress>
       <div class="progress-text" id="progressText">0 / 9 題</div>
     </div>
 
     <div class="article-content">
       <p>
-        小米收成後，主角夢見<span class="blank-slot">（<input type="text" class="blank-input" data-answer="巨木" style="width: 4.5em;" placeholder="??">）</span>倒下，被傳奇獵人爺爺「<span class="blank-slot">（<input type="text" class="blank-input" data-answer="達駭黑熊" style="width: 6.5em;" placeholder="????">）</span>」視為好兆頭，帶他上山打獵。沿途聽卡斯卡斯鳥報好運，也聽聞天地山川的呼喚、觀察動物<span class="blank-slot">（<input type="text" class="blank-input" data-answer="足跡" style="width: 4.5em;" placeholder="??">）</span>，學習豐富的<span class="blank-slot">（<input type="text" class="blank-input" data-answer="山林" style="width: 4.5em;" placeholder="??">）</span>智慧。
+        小米收成後，主角夢見<span class="blank-slot">（<input type="text" class="blank-input" data-answer="巨木" style="width: 4.5em;" placeholder="??" aria-label="第 1 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>倒下，被傳奇獵人爺爺「<span class="blank-slot">（<input type="text" class="blank-input" data-answer="達駭黑熊" style="width: 6.5em;" placeholder="????" aria-label="第 2 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>」視為好兆頭，帶他上山打獵。沿途聽卡斯卡斯鳥報好運，也聽聞天地山川的呼喚、觀察動物<span class="blank-slot">（<input type="text" class="blank-input" data-answer="足跡" style="width: 4.5em;" placeholder="??" aria-label="第 3 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>，學習豐富的<span class="blank-slot">（<input type="text" class="blank-input" data-answer="山林" style="width: 4.5em;" placeholder="??" aria-label="第 4 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>智慧。
       </p>
 
       <p>
-        夜晚躲在山壁下時，爺爺說起年輕時為活命殺死黑熊，並遵守布農族<span class="blank-slot">（<input type="text" class="blank-input" data-answer="禁忌" style="width: 4.5em;" placeholder="??">）</span>在山上吃完熊肉的故事。
+        夜晚躲在山壁下時，爺爺說起年輕時為活命殺死黑熊，並遵守布農族<span class="blank-slot">（<input type="text" class="blank-input" data-answer="禁忌" style="width: 4.5em;" placeholder="??" aria-label="第 5 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>在山上吃完熊肉的故事。
       </p>
 
       <p>
-        突然閃電劈倒樹木，壓傷一隻<span class="blank-slot">（<input type="text" class="blank-input" data-answer="小黑熊" style="width: 5.5em;" placeholder="???">）</span>。祖孫合力將牠背回<span class="blank-slot">（<input type="text" class="blank-input" data-answer="獵寮" style="width: 4.5em;" placeholder="??">）</span>守護，天亮後合唱<span class="blank-slot">（<input type="text" class="blank-input" data-answer="熊歌" style="width: 4.5em;" placeholder="??">）</span>，引導黑熊媽媽前來接回孩子。
+        突然閃電劈倒樹木，壓傷一隻<span class="blank-slot">（<input type="text" class="blank-input" data-answer="小黑熊" style="width: 5.5em;" placeholder="???" aria-label="第 6 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>。祖孫合力將牠背回<span class="blank-slot">（<input type="text" class="blank-input" data-answer="獵寮" style="width: 4.5em;" placeholder="??" aria-label="第 7 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>守護，天亮後合唱<span class="blank-slot">（<input type="text" class="blank-input" data-answer="熊歌" style="width: 4.5em;" placeholder="??" aria-label="第 8 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">）</span>，引導黑熊媽媽前來接回孩子。
       </p>
 
       <p>
-        回家後，奶奶稱讚這次雖沒打到獵物，但救回受傷的黑熊才是真正的<span class="blank-slot">（<input type="text" class="blank-input" data-answer="收穫" style="width: 4.5em;" placeholder="??">）</span>。
+        回家後，奶奶稱讚這次雖沒打到獵物，但救回受傷的黑熊才是真正的<span class="blank-slot">（<input type="text" class="blank-input" data-answer="收穫" style="width: 4.5em;" placeholder="??" aria-label="第 9 題填空" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">）</span>。
       </p>
     </div>
 
-    <div class="congrats-modal" id="congratsModal">
+    <div class="congrats-modal" id="congratsModal" role="status" aria-live="polite">
       <h3>🎉 太厲害了！全數答對！ 🎉</h3>
       <p>你已經完全掌握《與達駭黑熊走入山林》的課文大意與布農族尊重生命的智慧了！</p>
     </div>
 
     <div class="controls">
-      <button class="btn btn-hint" onclick="showHint()">💡 提示首字</button>
-      <button class="btn btn-show" onclick="showAllAnswers()">👀 顯示答案</button>
-      <button class="btn btn-reset" onclick="resetAll()">🔄 重新練習</button>
+      <button type="button" class="btn btn-hint" onclick="showHint()">💡 提示首字</button>
+      <button type="button" class="btn btn-show" onclick="showAllAnswers()">👀 顯示答案</button>
+      <button type="button" class="btn btn-reset" onclick="resetAll()">🔄 重新練習</button>
     </div>
   </div>
 
@@ -337,8 +347,8 @@
         }
       });
 
-      const percentage = Math.round((correctCount / totalCount) * 100);
-      progressBar.style.width = percentage + '%';
+      progressBar.max = totalCount;
+      progressBar.value = correctCount;
       progressText.textContent = `${correctCount} / ${totalCount} 題`;
 
       if (correctCount === totalCount) {
@@ -355,6 +365,7 @@
 
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
+          if (e.isComposing || e.keyCode === 229) return;
           e.preventDefault();
           const nextInput = inputs[index + 1];
           if (nextInput) {

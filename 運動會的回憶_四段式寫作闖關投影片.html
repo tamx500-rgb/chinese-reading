@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>《運動會的回憶》四段式寫作學習投影片</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --border-soft: #cbd5e1;
+
+      --c1-main: #0284c7;
+      --c1-bg: #e0f2fe;
+      --c1-text: #075985;
+
+      --c2-main: #ea580c;
+      --c2-bg: #ffedd5;
+      --c2-text: #9a3412;
+
+      --c3-main: #dc2626;
+      --c3-bg: #fee2e2;
+      --c3-text: #991b1b;
+
+      --c4-main: #059669;
+      --c4-bg: #d1fae5;
+      --c4-text: #065f46;
+
+      --highlight-bg: #fef08a;
+      --highlight-text: #713f12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 2vh, 28px) clamp(24px, 2.8vw, 48px) clamp(68px, 8vh, 84px);
+      gap: clamp(12px, 1.6vh, 22px);
+      height: 100%;
+      width: 100%;
+      animation: slideFade 0.28s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { animation: none; }
+      * { transition: none !important; }
+    }
+
+    /* 頂部標題列 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid #cbd5e1;
+      padding-bottom: clamp(8px, 1.1vh, 14px);
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slide-title {
+      font-size: clamp(1.85rem, 2.75vw, 3.1rem);
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .goal-badge {
+      background: #1e293b;
+      color: #fef08a;
+      font-size: clamp(1.1rem, 1.45vw, 1.65rem);
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .page-badge {
+      background: #ffffff;
+      color: #334155;
+      border: 2px solid #94a3b8;
+      font-size: clamp(1rem, 1.3vw, 1.45rem);
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 記憶時間軸（第 1 頁） */
+    .timeline-bar {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: clamp(10px, 1.2vh, 16px) clamp(14px, 1.6vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .tl-label {
+      font-size: clamp(1rem, 1.3vw, 1.45rem);
+      font-weight: 900;
+      color: #475569;
+      white-space: nowrap;
+      margin-inline-end: 6px;
+    }
+
+    .tl-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tl-chip {
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      color: #0f172a;
+      font-size: clamp(0.95rem, 1.28vw, 1.45rem);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .tl-chip.c1 { background: var(--c1-bg); border-color: var(--c1-main); color: var(--c1-text); }
+    .tl-chip.c2 { background: var(--c2-bg); border-color: var(--c2-main); color: var(--c2-text); }
+    .tl-chip.c3 { background: var(--c3-bg); border-color: var(--c3-main); color: var(--c3-text); }
+
+    .tl-arrow {
+      font-size: clamp(1rem, 1.3vw, 1.4rem);
+      font-weight: 900;
+      color: #64748b;
+    }
+
+    /* 雙欄卡片區 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2vw, 32px);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cards-grid.focus-left {
+      grid-template-columns: 1.25fr 1fr;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 3px solid var(--border-soft);
+      border-top-width: 12px;
+      padding: clamp(18px, 2.2vh, 30px) clamp(20px, 2.2vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      min-height: 0;
+    }
+
+    .stage-card.s1 { border-top-color: var(--c1-main); }
+    .stage-card.s2 { border-top-color: var(--c2-main); }
+    .stage-card.s3 { border-top-color: var(--c3-main); }
+    .stage-card.s4 { border-top-color: var(--c4-main); }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: clamp(10px, 1.4vh, 18px);
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-tag {
+      font-size: clamp(1.05rem, 1.35vw, 1.5rem);
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .s1 .stage-tag { background: var(--c1-bg); color: var(--c1-text); }
+    .s2 .stage-tag { background: var(--c2-bg); color: var(--c2-text); }
+    .s3 .stage-tag { background: var(--c3-bg); color: var(--c3-text); }
+    .s4 .stage-tag { background: var(--c4-bg); color: var(--c4-text); }
+
+    .word-target {
+      font-size: clamp(1.05rem, 1.35vw, 1.5rem);
+      font-weight: 800;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 5px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .s3 .word-target {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .card-title {
+      font-size: clamp(1.55rem, 2.15vw, 2.45rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .prompt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.6vh, 22px);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .prompt-list li {
+      font-size: clamp(1.22rem, 1.72vw, 1.98rem);
+      line-height: 1.5;
+      color: #1e293b;
+      font-weight: 600;
+      padding-inline-start: 1.35em;
+      position: relative;
+    }
+
+    .prompt-list li::before {
+      content: "▸";
+      position: absolute;
+      inset-inline-start: 0;
+      font-weight: 900;
+    }
+
+    .s1 .prompt-list li::before { color: var(--c1-main); }
+    .s2 .prompt-list li::before { color: var(--c2-main); }
+    .s3 .prompt-list li::before { color: var(--c3-main); }
+    .s4 .prompt-list li::before { color: var(--c4-main); }
+
+    .hl {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    /* 五感放大鏡區塊（第 2 頁第三關） */
+    .sense-box {
+      background: #fff7ed;
+      border: 2px dashed #fb923c;
+      border-radius: 16px;
+      padding: clamp(12px, 1.5vh, 20px) clamp(14px, 1.6vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.1vh, 14px);
+    }
+
+    .sense-title {
+      font-size: clamp(1.15rem, 1.5vw, 1.7rem);
+      font-weight: 900;
+      color: #c2410c;
+    }
+
+    .sense-item {
+      font-size: clamp(1.15rem, 1.58vw, 1.82rem);
+      line-height: 1.45;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* 底部詞語小錦囊 */
+    .word-bank {
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      border-radius: 18px;
+      padding: clamp(10px, 1.3vh, 16px) clamp(16px, 2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .bank-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bank-title {
+      font-size: clamp(1.1rem, 1.45vw, 1.65rem);
+      font-weight: 900;
+      color: #0f172a;
+      margin-inline-end: 4px;
+    }
+
+    .word-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 2px solid #93c5fd;
+      font-size: clamp(1.1rem, 1.45vw, 1.65rem);
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .check-tip {
+      font-size: clamp(1.05rem, 1.38vw, 1.55rem);
+      font-weight: 900;
+      color: #065f46;
+      background: #d1fae5;
+      border: 2px solid #34d399;
+      padding: 6px 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* 底部懸浮控制列 */
+    .toolbar {
+      position: fixed;
+      inset-block-end: 12px;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tool-btn:hover, .tool-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.28);
+      outline: 2px solid #fef08a;
+      outline-offset: 2px;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .toolbar-status {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 0 6px;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* 窄螢幕 / iPad 直向微調 */
+    @media (max-width: 900px) {
+      html, body { overflow: auto; }
+      .deck { height: auto; min-height: 100dvh; }
+      .slide { height: auto; padding-bottom: 92px; }
+      .cards-grid, .cards-grid.focus-left { grid-template-columns: 1fr; }
+      .check-tip { white-space: normal; }
+    }
+
+    /* 列印／匯出 2 頁橫式 PDF */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        overflow: visible;
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .deck { display: block; height: auto; width: 100%; }
+      .slide {
+        display: flex !important;
+        height: 100vh;
+        padding: 18px 28px;
+        page-break-after: always;
+        break-after: page;
+        animation: none;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="運動會的回憶四段式寫作投影片">
+    <!-- ==================== 第 1 頁 ==================== -->
+    <section class="slide active" id="slide-1" aria-label="第 1 頁：賽前練習與上午活動">
+      <header class="slide-header">
+        <div class="title-group">
+          <h1 class="slide-title">🏃 《運動會的回憶》四段式寫作闖關</h1>
+        </div>
+        <div class="header-badges">
+          <span class="goal-badge">🎯 目標：全篇 500 字以上</span>
+          <span class="page-badge">第 1 / 2 頁</span>
+        </div>
+      </header>
+
+      <!-- 當天流程記憶時間軸 -->
+      <div class="timeline-bar" aria-label="運動會流程回憶時間軸">
+        <span class="tl-label">📌 回憶地圖：</span>
+        <div class="tl-steps">
+          <span class="tl-chip c1">① 預演兩次＆練習</span>
+          <span class="tl-arrow" aria-hidden="true">➔</span>
+          <span class="tl-chip c1">② 開幕典禮</span>
+          <span class="tl-arrow" aria-hidden="true">➔</span>
+          <span class="tl-chip c2">③ 女生 400m 接力</span>
+          <span class="tl-arrow" aria-hidden="true">➔</span>
+          <span class="tl-chip c2">④ 全班趣味競賽</span>
+          <span class="tl-arrow" aria-hidden="true">➔</span>
+          <span class="tl-chip c2">⑤ 逛園遊會</span>
+          <span class="tl-arrow" aria-hidden="true">➔</span>
+          <span class="tl-chip c3">⑥ 下午 1 點多 大隊接力</span>
+        </div>
+      </div>
+
+      <!-- 第一關 & 第二關 -->
+      <div class="cards-grid">
+        <article class="stage-card s1">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="stage-tag">第一關｜第一段</span>
+              <span class="word-target">約 100 字以上（3～4 句）</span>
+            </div>
+            <h2 class="card-title">賽前練習與期待開幕</h2>
+          </div>
+          <ul class="prompt-list">
+            <li><strong>賽前準備：</strong>運動會前<span class="hl">預演過兩次</span>，還在體育課和其他課練習<span class="hl">賽跑</span>、<span class="hl">趣味競賽</span>，當時覺得辛苦還是有趣？</li>
+            <li><strong>開幕典禮：</strong>當天早上的天氣如何？操場上的氣氛有多熱鬧？</li>
+            <li><strong>當時心情：</strong>站在操場等待開幕時，你的心裡有多期待、多緊張？</li>
+          </ul>
+        </article>
+
+        <article class="stage-card s2">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="stage-tag">第二關｜第二段</span>
+              <span class="word-target">約 130～150 字以上（4～5 句）</span>
+            </div>
+            <h2 class="card-title">上午比賽與逛園遊會</h2>
+          </div>
+          <ul class="prompt-list">
+            <li><strong>上午賽程：</strong><span class="hl">女生組 400 公尺接力</span>與<span class="hl">全班趣味競賽</span>，場上發生了哪些精彩或搞笑的事？</li>
+            <li><strong>逛園遊會：</strong>你和誰一起逛？看到哪些熱鬧攤位？買了什麼好吃、好玩的？</li>
+            <li><strong>寫作秘訣：</strong>挑選 <strong>1～2 個最難忘的畫面</strong>，把和同學的互動寫清楚！</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 底部詞語小錦囊 -->
+      <footer class="word-bank" aria-label="第一、二段詞語小錦囊">
+        <div class="bank-left">
+          <span class="bank-title">💡 詞語小錦囊：</span>
+          <span class="word-pill">摩拳擦掌</span>
+          <span class="word-pill">迫不及待</span>
+          <span class="word-pill">人山人海</span>
+          <span class="word-pill">熱鬧非凡</span>
+          <span class="word-pill">興高采烈</span>
+          <span class="word-pill">此起彼落</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 第 2 頁 ==================== -->
+    <section class="slide" id="slide-2" aria-label="第 2 頁：大隊接力高潮與結尾收穫">
+      <header class="slide-header">
+        <div class="title-group">
+          <h1 class="slide-title">🔥 《運動會的回憶》精彩高潮與收穫</h1>
+        </div>
+        <div class="header-badges">
+          <span class="goal-badge">🎯 目標：全篇 500 字以上</span>
+          <span class="page-badge">第 2 / 2 頁</span>
+        </div>
+      </header>
+
+      <!-- 第三關 & 第四關 -->
+      <div class="cards-grid focus-left">
+        <article class="stage-card s3">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="stage-tag">第三關｜第三段（重點段！）</span>
+              <span class="word-target">約 160～180 字以上（5～6 句）</span>
+            </div>
+            <h2 class="card-title">下午重頭戲——大隊接力</h2>
+          </div>
+
+          <ul class="prompt-list" style="flex: 0 0 auto; margin-bottom: 12px;">
+            <li>聚焦在<span class="hl">下午一點多的大隊接力</span>（若最難忘的是趣味競賽或 400 公尺接力也可以寫喔！）</li>
+          </ul>
+
+          <div class="sense-box">
+            <div class="sense-title">🔍 用「五感放大鏡」把短句變長句：</div>
+            <div class="sense-item">👀 <strong>看到：</strong>選手接棒、全力衝刺、超車，或差點掉棒的驚險動作</div>
+            <div class="sense-item">👂 <strong>聽到：</strong>震耳欲聾的加油聲、鳴槍哨聲，同學大喊了什麼話？</div>
+            <div class="sense-item">💓 <strong>感覺：</strong>心跳加速、手心冒汗、雙腳發酸，你心裡在吶喊什麼？</div>
+          </div>
+        </article>
+
+        <article class="stage-card s4">
+          <div class="card-top">
+            <div class="card-meta-row">
+              <span class="stage-tag">第四關｜第四段</span>
+              <span class="word-target">約 100 字以上（3～4 句）</span>
+            </div>
+            <h2 class="card-title">結尾與心得收穫</h2>
+          </div>
+          <ul class="prompt-list">
+            <li><strong>活動結束：</strong>比完賽、逛完園遊會，心情是開心、不甘心，還是又累又滿足？</li>
+            <li><strong>我的收穫：</strong>從<span class="hl">預演練習</span>到<span class="hl">正式上場</span>，學到了什麼？（如：<span class="hl">團結合作</span>、<span class="hl">永不放棄</span>）</li>
+            <li><strong>難忘原因：</strong>用一句話說出為什麼這一天最值得回憶！</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 底部詞語小錦囊＋檢查提醒 -->
+      <footer class="word-bank" aria-label="第三、四段詞語小錦囊與字數提醒">
+        <div class="bank-left">
+          <span class="bank-title">💡 詞語小錦囊：</span>
+          <span class="word-pill">屏氣凝神</span>
+          <span class="word-pill">震耳欲聾</span>
+          <span class="word-pill">汗流浹背</span>
+          <span class="word-pill">齊心協力</span>
+          <span class="word-pill">永不放棄</span>
+          <span class="word-pill">滿載而歸</span>
+        </div>
+        <div class="check-tip">✍️ 四段加起來有 500 字以上嗎？記得檢查標點和錯字！</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 底部懸浮控制列 -->
+  <nav class="toolbar" aria-label="投影片控制列">
+    <button type="button" class="tool-btn" id="prevBtn" aria-label="上一頁">⬅ 上一頁</button>
+    <span class="toolbar-status" id="pageStatus" aria-live="polite">1 / 2</span>
+    <button type="button" class="tool-btn" id="nextBtn" aria-label="下一頁">下一頁 ➡</button>
+    <button type="button" class="tool-btn" id="fsBtn" aria-label="切換全螢幕">⛶ 全螢幕</button>
+    <button type="button" class="tool-btn" id="printBtn" aria-label="列印或匯出 PDF">🖨️ 匯出 PDF</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fsBtn = document.getElementById('fsBtn');
+    const printBtn = document.getElementById('printBtn');
+    const pageStatus = document.getElementById('pageStatus');
+
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+      });
+      pageStatus.textContent = `${currentIndex + 1} / ${slides.length}`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+    printBtn.addEventListener('click', () => window.print());
+
+    function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFs) {
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    fsBtn.addEventListener('click', toggleFullscreen);
+
+    // 鍵盤操作：方向鍵、空白鍵換頁，F 鍵全螢幕
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(currentIndex - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    // 觸控左右滑動換頁（支援 iPad / 觸控大屏）
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 60) {
+        if (dx < 0) showSlide(currentIndex + 1);
+        else showSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
